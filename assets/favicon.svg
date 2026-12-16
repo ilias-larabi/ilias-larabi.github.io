@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg{fill:#0a1020}.fg{fill:#f3f5f9}
+    @media (prefers-color-scheme:dark){.bg{fill:#eaeefb}.fg{fill:#0a1020}}
+  </style>
+  <path class="bg" d="M16 0h32a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16H8a8 8 0 0 1-8-8V16A16 16 0 0 1 16 0z"/>
+  <rect class="fg" x="17" y="16" width="8" height="32" rx="1.5"/>
+  <path class="fg" d="M33 16h8v25h14v7H34.5A1.5 1.5 0 0 1 33 46.5z"/>
+</svg>

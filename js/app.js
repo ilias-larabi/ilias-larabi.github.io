@@ -115,7 +115,7 @@
 
   function renderJourney() {
     $("#timeline").innerHTML = JOURNEY.map((j) =>
-      `<li class="step"><div class="step__when">${esc(tr(j.when))}</div><div class="step__body"><h3 class="step__title">${esc(tr(j.title))}</h3><p class="step__org">${esc(tr(j.org))}</p>${points(tr(j.items)).replace('class="pts"', 'class="step__list"')}</div></li>`).join("");
+      `<li class="step"><div class="step__when">${esc(tr(j.when))}</div><div class="step__body"><h3 class="step__title">${esc(tr(j.title))}</h3><p class="step__org">${esc(tr(j.org))}</p>${j.href ? `<a class="step__link" href="${esc(j.href)}" target="_blank" rel="noopener">${esc(j.hrefLabel || j.href)}${ICON.ext}</a>` : ""}${points(tr(j.items)).replace('class="pts"', 'class="step__list"')}</div></li>`).join("");
   }
 
   function renderAll() { applyText(); renderFilters(); renderProjects(); renderSkills(); renderProofs(); renderJourney(); }

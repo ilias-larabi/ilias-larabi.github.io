@@ -14,7 +14,7 @@
     { hue: "accent", name: B(`Cryptographie et IA`, `Cryptography and AI`),
       items: [`RSA`, `SHA-256`, B(`Signature numérique`, `Digital signature`), B(`Cryptanalyse`, `Cryptanalysis`), `BERT`, `Isolation Forest`, `K-Means`, `ACP / PCA`] },
     { hue: "teal", name: B(`Forensique, audit et risques`, `Forensics, audit and risk`),
-      items: [B(`Forensique numérique (Windows)`, `Digital forensics (Windows)`), B(`Audit en cybersécurité`, `Cybersecurity audit`), B(`Gestion des risques`, `Risk management`)] }
+      items: [B(`Forensique numérique (Windows, Volatility 3)`, `Digital forensics (Windows, Volatility 3)`), B(`Audit en cybersécurité`, `Cybersecurity audit`), B(`Gestion des risques`, `Risk management`)] }
   ];
 
   window.PROOFS = [

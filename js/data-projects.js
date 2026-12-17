@@ -25,7 +25,7 @@
         `Segmentation réseau en DMZ et réseau interne, avec une sonde qui signale le trafic inattendu.`,
         `Durcissement avancé : profil seccomp personnalisé, userns-remap, cap_drop ALL, no-new-privileges, systèmes de fichiers en lecture seule, limites de ressources (cgroups).`,
         `Modèle de menaces STRIDE avec notation DREAD, chemin d'attaque de bout en bout relié à MITRE ATT&CK, couche ATT&CK Navigator.`,
-        `Politique en code (OPA/Rego via Conftest) et cinq décisions d'architecture documentées (ADR).`
+        `Politique en code (OPA/Rego via Conftest) et quatre décisions d'architecture documentées (ADR).`
       ], [
         `Four Docker escape scenarios reproduced and documented: mounted Docker socket, privileged mode, host PID namespace with SYS_PTRACE, mounted root volume.`,
         `Hardening of all four, then validation that each attack is blocked.`,
@@ -33,7 +33,7 @@
         `Network segmentation into a DMZ and an internal network, with a probe that flags unexpected traffic.`,
         `Advanced hardening: custom seccomp profile, userns-remap, cap_drop ALL, no-new-privileges, read-only filesystems, resource limits (cgroups).`,
         `STRIDE threat model with DREAD scoring, an end-to-end attack path mapped to MITRE ATT&CK, and an ATT&CK Navigator layer.`,
-        `Policy as code (OPA/Rego through Conftest) and five documented architecture decisions (ADRs).`
+        `Policy as code (OPA/Rego through Conftest) and four documented architecture decisions (ADRs).`
       ]),
       role: B(`Trinôme avec Zakaria et Yassine, un dépôt et une branche par personne. Mon périmètre : les modules d'évasion, de durcissement et de réseau, le modèle de menaces et la gouvernance. Zakaria : la supply chain (SBOM, scan Grype, signature Cosign, secrets). Yassine : la détection runtime avec auditd, le CI/CD sécurisé et la non-régression.`,
               `Team of three with Zakaria and Yassine, one repository and one branch each. My scope: the escape, hardening and network modules, the threat model and governance. Zakaria: the supply chain (SBOM, Grype scan, Cosign signing, secrets). Yassine: runtime detection with auditd, secured CI/CD and non-regression.`),
@@ -62,10 +62,10 @@
         rows: [
           [B(`Violations bloquantes de la politique en code`, `Blocking policy-as-code violations`), `2`, `0`],
           [B(`CVE critiques et élevées (Trivy)`, `Critical and high CVEs (Trivy)`), `69`, `0`],
-          [B(`Avertissements restants`, `Remaining warnings`), `14`, `13`]
+          [B(`Avertissements de la politique en code`, `Policy-as-code warnings`), `14`, `15`]
         ],
-        note: B(`« Avant » : image nginx:latest. « Après » : image durcie pfa-hardened, avec un utilisateur non-root dédié. Les 13 avertissements restants visent des services de démonstration volontairement non durcis.`,
-                `“Before”: nginx:latest image. “After”: hardened pfa-hardened image with a dedicated non-root user. The 13 remaining warnings concern demo services left unhardened on purpose.`)
+        note: B(`« Avant » : image nginx:latest. « Après » : image durcie pfa-hardened, avec un utilisateur non-root dédié. Les avertissements portent sur cap_drop ALL et no-new-privileges absents de certains services. Solde de +1 : app_privileged en perd un, mais le proxy de socket ajouté pendant le durcissement en apporte deux, signalés dans le scorecard.`,
+                `“Before”: nginx:latest image. “After”: hardened pfa-hardened image with a dedicated non-root user. The warnings are about cap_drop ALL and no-new-privileges missing on some services. Net +1: app_privileged loses one, but the socket proxy added during hardening brings two, flagged in the scorecard.`)
       },
       paths: {
         title: B(`Quatre chemins d'évasion, quatre corrections`, `Four escape paths, four fixes`),
@@ -84,14 +84,14 @@
       notes: {
         title: B(`Décisions et limites`, `Decisions and limits`),
         items: B([
-          `Un montage en lecture seule ne protège pas docker.sock : il empêche d'écrire sur le fichier, pas de s'y connecter. Seul le filtrage de l'API par un proxy bloque les écritures. Vérifié sur le laboratoire : lecture acceptée (HTTP 200), création de conteneur refusée (HTTP 403).`,
+          `Un montage en lecture seule ne protège pas docker.sock : il empêche d'écrire sur le fichier, pas de s'y connecter. La protection vient du proxy de socket, qui filtre les requêtes de l'API : avec POST à 0, il refuse toute création ou modification, exec compris.`,
           `auditd plutôt que Falco : sous WSL2, le noyau vient de Microsoft et le chargement de modules noyau y est restreint (ADR 0001).`,
-          `userns-remap est activé sur tout le démon : une évasion qui obtient root dans le conteneur n'est pas root sur l'hôte. Ce choix impose des exceptions documentées, pour pid=host (ADR 0003) et pour le proxy de socket (ADR 0006).`,
+          `userns-remap est activé sur tout le démon : une évasion qui obtient root dans le conteneur n'est pas root sur l'hôte. Ce choix impose une exception documentée, pour pid=host (ADR 0003).`,
           `Limites de WSL2 assumées : pas de bridge-netfilter (un réseau dédié sert la sonde) et module AppArmor non monté, compensé par cap_drop ALL, no-new-privileges et un profil seccomp personnalisé.`
         ], [
-          `A read-only mount does not protect docker.sock: it stops writes to the socket file, not connections to it. Only API filtering by a proxy blocks writes. Verified on the lab: reads accepted (HTTP 200), container creation refused (HTTP 403).`,
+          `A read-only mount does not protect docker.sock: it stops writes to the socket file, not connections to it. The protection comes from the socket proxy, which filters API requests: with POST set to 0 it refuses any creation or modification, exec included.`,
           `auditd rather than Falco: on WSL2 the kernel comes from Microsoft and loading kernel modules there is restricted (ADR 0001).`,
-          `userns-remap is enabled daemon-wide: an escape that gets root inside the container is not root on the host. The choice forces documented exceptions, for pid=host (ADR 0003) and for the socket proxy (ADR 0006).`,
+          `userns-remap is enabled daemon-wide: an escape that gets root inside the container is not root on the host. The choice forces a documented exception, for pid=host (ADR 0003).`,
           `WSL2 limits accepted: no bridge-netfilter (a dedicated network serves the probe) and the AppArmor module is not mounted, offset by cap_drop ALL, no-new-privileges and a custom seccomp profile.`
         ])
       },
@@ -219,12 +219,22 @@
     {
       id: "forensics", cat: "blue",
       period: B(`Module Forensique`, `Forensics module`),
-      title: B(`Digital Forensics : investigation d'un système Windows`, `Digital forensics: Windows investigation`),
-      summary: B(`Investigation forensique sur un système Windows, menée dans le module de forensique numérique.`,
-                 `Forensic investigation of a Windows system, done for the digital forensics module.`),
-      did: B([`Investigation d'un système Windows dans le cadre du module Forensique numérique de l'EMSI.`],
-             [`Investigation of a Windows system for EMSI's digital forensics module.`]),
-      stack: [`Windows`, `DFIR`]
+      title: B(`Digital Forensics : investigation d'un poste Windows compromis`, `Digital forensics: compromised Windows host investigation`),
+      summary: B(`Analyse de la mémoire et du disque d'un poste Windows compromis : processus suspects, persistance, chronologie et indicateurs de compromission.`,
+                 `Memory and disk analysis of a compromised Windows host: suspicious processes, persistence, timeline and indicators of compromise.`),
+      ctx: B(`Travail du module de forensique numérique de l'EMSI.`, `Work for EMSI's digital forensics module.`),
+      did: B([
+        `Analyse de la mémoire vive (Volatility 3) et du disque du poste Windows.`,
+        `Repérage des processus suspects et des mécanismes de persistance.`,
+        `Reconstitution de la chronologie et relevé des indicateurs de compromission (IoC).`,
+        `Mise en correspondance avec MITRE ATT&CK.`
+      ], [
+        `Analysis of the RAM (Volatility 3) and of the disk of the Windows host.`,
+        `Spotting suspicious processes and persistence mechanisms.`,
+        `Rebuilding the timeline and listing the indicators of compromise (IoCs).`,
+        `Mapping the findings to MITRE ATT&CK.`
+      ]),
+      stack: [`Volatility 3`, `Windows`, `DFIR`, `MITRE ATT&CK`]
     },
     {
       id: "esign", cat: "build",

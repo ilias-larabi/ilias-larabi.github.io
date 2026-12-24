@@ -1,6 +1,6 @@
 # Ilias Larabi – Portfolio
 
-Portfolio d'Ilias Larabi, élève-ingénieur en cybersécurité à l'EMSI Casablanca : dix projets détaillés (red teaming, SOC Wazuh, pentest, forensics, sécurité applicative), en français et en anglais, avec thème clair et sombre.
+Portfolio d'Ilias Larabi, élève-ingénieur en cybersécurité à l'EMSI Casablanca : douze projets détaillés (red teaming, agent IA de pentest, sécurité des LLM, SOC Wazuh, forensics, sécurité applicative), en français et en anglais, avec thème clair et sombre.
 
 **En ligne : https://ilias-larabi.github.io/**
 

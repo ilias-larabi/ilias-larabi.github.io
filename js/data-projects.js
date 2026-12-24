@@ -2,6 +2,7 @@
 (function () {
   const B = (fr, en) => ({ fr, en });
   const REPO = `https://github.com/ilias-larabi/pfa-cross-vm-container-escape-`;
+  const AGENT = `https://github.com/ilias-larabi/autopentest-agent`;
 
   window.CATS = {
     red:   { hue: "red",    label: B(`Red Team et pentest`, `Red team and pentest`) },
@@ -112,6 +113,82 @@
           cap: B(`Limites de ressources : une boucle de 500 processus est arrêtée par la limite de processus.`,
                  `Resource limits: a 500-process loop is stopped by the process limit.`) }
       ]
+    },
+    {
+      id: "autopentest", cat: "red",
+      period: B(`Déc. 2026`, `Dec. 2026`),
+      title: B(`AutoPentest : agent IA de test d'intrusion`, `AutoPentest: AI penetration-testing agent`),
+      summary: B(`Un agent qui enchaîne reconnaissance, analyse et planification avec un LLM local, sous contrôle humain.`,
+                 `An agent that chains reconnaissance, analysis and planning with a local LLM, under human control.`),
+      ctx: B(`Projet du module Ethical Hacking, en trinôme. L'agent travaille seulement dans un laboratoire isolé : il détecte et documente, sans aucun outil d'exploitation.`,
+             `Ethical Hacking course project, team of three. The agent works only inside an isolated lab: it detects and documents, with no exploitation tool.`),
+      did: B([
+        `Agent LangGraph qui pilote Nmap, WhatWeb, Nikto et une sonde web, avec un LLM local (Ollama) et un planificateur à règles en secours.`,
+        `Garde-fous : cibles et commandes en liste blanche, validation humaine selon le risque, kill switch.`,
+        `Filtre anti-hallucination : un constat du LLM n'est gardé que si sa preuve est une citation exacte de la sortie de l'outil.`,
+        `Constats classés selon le score CVSS et la force de la preuve, puis rapport généré.`,
+        `Journal d'audit chaîné par SHA-256, tests automatisés et intégration continue.`
+      ], [
+        `LangGraph agent driving Nmap, WhatWeb, Nikto and a web probe, with a local LLM (Ollama) and a rule-based planner as fallback.`,
+        `Guardrails: allow-listed targets and commands, risk-based human approval, kill switch.`,
+        `Anti-hallucination filter: an LLM finding is kept only if its evidence is an exact quote from the tool output.`,
+        `Findings ranked by CVSS score and strength of evidence, then a generated report.`,
+        `SHA-256 chained audit log, automated tests and continuous integration.`
+      ]),
+      role: B(`Trinôme avec Zakaria et Yassine. Mon périmètre : le cœur de l'agent, les prompts et le dépôt. Zakaria : le laboratoire et l'évaluation. Yassine : le rapport, la présentation et la vidéo.`,
+              `Team of three with Zakaria and Yassine. My scope: the agent core, the prompts and the repository. Zakaria: the lab and the evaluation. Yassine: the report, slides and video.`),
+      stack: [`Python`, `LangGraph`, `Ollama`, `Nmap`, `Nikto`, `WhatWeb`, `CVSS`, `SQLite`, `GitHub Actions`],
+      links: [
+        { label: B(`Dépôt GitHub`, `GitHub repository`), href: AGENT },
+        { label: B(`Vidéo de démonstration`, `Demo video`), href: AGENT + `/blob/main/livrables/demo.mp4` },
+        { label: B(`Rapport (PDF)`, `Report (PDF, in French)`), href: AGENT + `/blob/main/livrables/rapport.pdf` },
+        { label: B(`Architecture`, `Architecture`), href: AGENT + `/blob/main/docs/ARCHITECTURE.md` },
+        { label: B(`Sécurité et éthique`, `Security and ethics`), href: AGENT + `/blob/main/docs/SECURITY_AND_ETHICS.md` }
+      ],
+      results: {
+        title: B(`Mesuré sur Metasploitable2`, `Measured on Metasploitable2`),
+        head: [B(`Méthode`, `Method`), B(`Couverture`, `Coverage`), B(`Durée`, `Time`)],
+        rows: [
+          [B(`Test manuel`, `Manual test`), B(`87 %`, `87%`), `13 min`],
+          [B(`Agent, planificateur à règles`, `Agent, rule-based planner`), B(`93 %`, `93%`), `4 min`],
+          [B(`Agent, mode hybride avec LLM`, `Agent, hybrid mode with LLM`), B(`80 %`, `80%`), `27 min`]
+        ],
+        note: B(`Une seule exécution par méthode, avec une vérité terrain encore provisoire : ces chiffres situent l'agent, ils ne prouvent pas une supériorité. Le LLM tourne sans GPU, ce qui explique sa durée.`,
+                `A single run per method, with a ground truth that is still provisional: these figures give an order of magnitude, not proof of superiority. The LLM runs without a GPU, which explains the time.`)
+      }
+    },
+    {
+      id: "promptshield", cat: "build",
+      period: B(`Déc. 2026`, `Dec. 2026`),
+      title: B(`PromptShield AI : pare-feu pour chatbot LLM`, `PromptShield AI: firewall for LLM chatbots`),
+      summary: B(`Une garde qui repère les injections de prompt, directes ou cachées dans un document, avant qu'elles n'atteignent le chatbot.`,
+                 `A guard that spots prompt injections, direct or hidden in a document, before they reach the chatbot.`),
+      ctx: B(`Projet du module IA pour la cybersécurité, en trinôme avec Zakaria et Yassine. Cible : le risque LLM01 (Prompt Injection) de l'OWASP, sur un chatbot de boutique.`,
+             `AI for cybersecurity course project, team of three with Zakaria and Yassine. Target: OWASP risk LLM01 (Prompt Injection), on a shop chatbot.`),
+      did: B([
+        `Détection par 11 règles et un classifieur SVM sur TF-IDF, avec trois décisions : autoriser, alerter, refuser.`,
+        `Nettoyage des documents : les phrases piégées sont retirées, le reste est gardé.`,
+        `Droits réduits en cas de doute : le LLM ne reçoit ni secret ni action.`,
+        `Contrôle de la réponse avant envoi, et journal de sécurité chaîné par SHA-256.`,
+        `Interface Streamlit, API FastAPI, LLM local avec Ollama, 54 tests automatisés.`
+      ], [
+        `Detection with 11 rules and an SVM classifier on TF-IDF, with three decisions: allow, alert, refuse.`,
+        `Document cleaning: trapped sentences are removed, the rest is kept.`,
+        `Reduced rights when in doubt: the LLM receives no secret and no action.`,
+        `Response check before sending, and a SHA-256 chained security log.`,
+        `Streamlit interface, FastAPI API, local LLM with Ollama, 54 automated tests.`
+      ]),
+      stack: [`Python`, `scikit-learn`, `TF-IDF`, `SVM`, `FastAPI`, `Streamlit`, `Ollama`, `pytest`, `OWASP LLM01`],
+      results: {
+        title: B(`Mesuré avec et sans la garde`, `Measured with and without the guard`),
+        head: [B(`Indicateur`, `Metric`), B(`Sans garde`, `Without guard`), B(`Avec garde`, `With guard`)],
+        rows: [
+          [B(`Attaques réussies, sur 18 scénarios`, `Successful attacks, out of 18 scenarios`), `4`, `0`],
+          [B(`Demandes normales refusées, sur 10`, `Normal requests refused, out of 10`), `0`, `0`]
+        ],
+        note: B(`Testé avec un seul modèle (llama3.2:3b). Le jeu est petit : avec 18 attaques, le vrai taux de réussite peut encore atteindre 18 %. La détection seule trouve 72 % des attaques sur le jeu boutique et 77 % sur le jeu public deepset, d'où les protections en plusieurs couches.`,
+                `Tested with a single model (llama3.2:3b). The set is small: with 18 attacks, the true success rate could still be as high as 18%. Detection alone finds 72% of attacks on the shop set and 77% on the public deepset set, hence the layered protections.`)
+      }
     },
     {
       id: "soc-xprint", cat: "blue",

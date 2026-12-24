@@ -6,13 +6,15 @@
     { hue: "teal", name: B(`Détection et supervision`, `Detection and monitoring`),
       items: [`Wazuh`, `Suricata`, `Snort`, `Kibana`, `Zabbix`, B(`Règles de détection`, `Detection rules`), `MITRE ATT&CK`, B(`Analyse de logs`, `Log analysis`)] },
     { hue: "red", name: B(`Sécurité offensive`, `Offensive security`),
-      items: [`Kali Linux`, `Nmap`, `Wireshark`, B(`Pentest en boîte noire`, `Black-box pentesting`), B(`Évasion de VM et de conteneurs`, `VM and container escape`), B(`Durcissement`, `Hardening`)] },
+      items: [`Kali Linux`, `Nmap`, `Nikto`, `Wireshark`, B(`Pentest en boîte noire`, `Black-box pentesting`), B(`Évasion de VM et de conteneurs`, `VM and container escape`), B(`Durcissement`, `Hardening`)] },
     { hue: "violet", name: B(`Sécurité applicative`, `Application security`),
       items: [`OWASP Top 10`, `RBAC`, `JWT`, B(`Tests d'intrusion manuels`, `Manual intrusion testing`), `Django REST Framework`, `FastAPI`, `React`, `TypeScript`] },
     { hue: "amber", name: B(`Conteneurs et cloud`, `Containers and cloud`),
-      items: [`Docker`, `Docker Compose`, `namespaces`, `cgroups`, `seccomp`, `userns-remap`, `Trivy`, `OPA / Conftest`, `AWS`, `Oracle Cloud Infrastructure`, B(`Sécurité cloud`, `Cloud security`)] },
+      items: [`Docker`, `Docker Compose`, `namespaces`, `cgroups`, `seccomp`, `userns-remap`, `Trivy`, `OPA / Conftest`, `GitHub Actions`, `AWS`, `Oracle Cloud Infrastructure`, B(`Sécurité cloud`, `Cloud security`)] },
     { hue: "accent", name: B(`Cryptographie et IA`, `Cryptography and AI`),
       items: [`RSA`, `SHA-256`, B(`Signature numérique`, `Digital signature`), B(`Cryptanalyse`, `Cryptanalysis`), `BERT`, `Isolation Forest`, `K-Means`, `ACP / PCA`] },
+    { hue: "red", name: B(`Sécurité de l'IA et agents`, `AI security and agents`),
+      items: [B(`Injection de prompt (OWASP LLM01)`, `Prompt injection (OWASP LLM01)`), `LangGraph`, `Ollama`, `scikit-learn`, B(`Garde-fous d'agents`, `Agent guardrails`)] },
     { hue: "teal", name: B(`Forensique, audit et risques`, `Forensics, audit and risk`),
       items: [B(`Forensique numérique (Windows, Volatility 3)`, `Digital forensics (Windows, Volatility 3)`), B(`Audit en cybersécurité`, `Cybersecurity audit`), B(`Gestion des risques`, `Risk management`)] }
   ];
